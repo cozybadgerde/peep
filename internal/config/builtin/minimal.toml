@@ -1,0 +1,14 @@
+#:schema https://raw.githubusercontent.com/cozybadgerde/peep/trunk/schema/config.schema.json
+# minimal - plain text labels, no color, just the essentials.
+separator = "  "
+palette   = "none"
+fields    = ["os", "load", "memory"]
+
+[os]
+format = "{name} {version}"
+
+[load]
+format = "load {load1} {load5} {load15}"
+
+[memory]
+format = "mem {percent}"

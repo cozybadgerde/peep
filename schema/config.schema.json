@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cozybadgerde/peep/trunk/schema/config.schema.json",
+  "title": "peep configuration",
+  "description": "Schema for a peep config file (peep.toml). Part of the stable 1.0 surface; see docs/DEVELOPER.md for the compatibility policy. A drift test keeps this in sync with peep's own validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "separator": {
+      "type": "string",
+      "description": "String placed between fields."
+    },
+    "palette": {
+      "description": "Named color palette styles reference, or \"adaptive\" to pick palette_dark/palette_light from the terminal background.",
+      "type": "string",
+      "enum": [
+        "catppuccin-frappe",
+        "catppuccin-latte",
+        "catppuccin-macchiato",
+        "catppuccin-mocha",
+        "dracula",
+        "none",
+        "adaptive"
+      ]
+    },
+    "palette_dark": {
+      "description": "Palette used on a dark terminal background when palette = \"adaptive\".",
+      "$ref": "#/$defs/concretePalette"
+    },
+    "palette_light": {
+      "description": "Palette used on a light terminal background when palette = \"adaptive\".",
+      "$ref": "#/$defs/concretePalette"
+    },
+    "fields": {
+      "description": "Fields to render, in order.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "disk",
+          "host",
+          "ip",
+          "load",
+          "location",
+          "memory",
+          "note",
+          "os",
+          "owner",
+          "role",
+          "shell",
+          "stage",
+          "uptime"
+        ]
+      }
+    },
+    "margin_top": {
+      "description": "Blank lines printed before the rendered line.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "margin_bottom": {
+      "description": "Blank lines printed after the rendered line.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "disk": {
+      "description": "Disk usage of a mount.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon": { "$ref": "#/$defs/icon" },
+        "style": { "$ref": "#/$defs/style" },
+        "format": { "$ref": "#/$defs/format" },
+        "mount": {
+          "type": "string",
+          "description": "Mount point to report (default \"/\")."
+        }
+      }
+    },
+    "host": {
+      "description": "Hostname.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon": { "$ref": "#/$defs/icon" },
+        "style": { "$ref": "#/$defs/style" },
+        "format": { "$ref": "#/$defs/format" },
+        "form": {
+          "type": "string",
+          "enum": ["short", "full"],
+          "description": "\"short\" trims at the first dot (default); \"full\" is the verbatim system name."
+        }
+      }
+    },
+    "ip": { "$ref": "#/$defs/plainField", "description": "Primary non-loopback IPv4 address." },
+    "load": { "$ref": "#/$defs/plainField", "description": "Load averages (1/5/15 min)." },
+    "memory": { "$ref": "#/$defs/plainField", "description": "Memory usage." },
+    "os": { "$ref": "#/$defs/plainField", "description": "Operating system name and version." },
+    "shell": { "$ref": "#/$defs/plainField", "description": "Basename of $SHELL." },
+    "uptime": { "$ref": "#/$defs/plainField", "description": "Time since boot." },
+    "stage": { "$ref": "#/$defs/staticField", "description": "Deployment stage annotation." },
+    "owner": { "$ref": "#/$defs/staticField", "description": "Owning person or team annotation." },
+    "role": { "$ref": "#/$defs/staticField", "description": "Machine role annotation." },
+    "location": { "$ref": "#/$defs/staticField", "description": "Location annotation." },
+    "note": { "$ref": "#/$defs/staticField", "description": "Free-form annotation." }
+  },
+  "$defs": {
+    "icon": {
+      "type": "string",
+      "description": "Glyph or emoji shown by the {icon} variable."
+    },
+    "style": {
+      "type": "string",
+      "description": "Style applied to the field, e.g. \"bold red\" or \"bold #ff0000\"."
+    },
+    "format": {
+      "type": "string",
+      "description": "Layout string; {icon} plus the field's variables."
+    },
+    "concretePalette": {
+      "type": "string",
+      "enum": [
+        "catppuccin-frappe",
+        "catppuccin-latte",
+        "catppuccin-macchiato",
+        "catppuccin-mocha",
+        "dracula",
+        "none"
+      ]
+    },
+    "plainField": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon": { "$ref": "#/$defs/icon" },
+        "style": { "$ref": "#/$defs/style" },
+        "format": { "$ref": "#/$defs/format" }
+      }
+    },
+    "staticField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "icon": { "$ref": "#/$defs/icon" },
+        "style": { "$ref": "#/$defs/style" },
+        "format": { "$ref": "#/$defs/format" },
+        "value": {
+          "type": "string",
+          "description": "The literal value shown by {value}. Required for a static field."
+        }
+      }
+    }
+  }
+}

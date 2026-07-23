@@ -1,0 +1,38 @@
+#:schema https://raw.githubusercontent.com/cozybadgerde/peep/trunk/schema/config.schema.json
+# dracula - the Dracula palette with kaomoji faces. No Nerd Font needed: the
+# icons are plain text, so it renders anywhere a UTF-8 terminal does.
+# Generate with: peep config generate --preset dracula
+
+separator = "  "
+palette   = "dracula"
+fields    = ["os", "host", "uptime", "load", "memory", "disk"]
+
+[os]
+# variables: {name} {version}
+icon  = "(¬_¬)"
+style = "purple"
+
+[host]
+# variables: {value}
+icon  = "[@]"
+style = "cyan"
+
+[uptime]
+# variables: {value}
+icon  = "[☾]"
+style = "green"
+
+[load]
+# variables: {load1} {load5} {load15}
+icon  = "[#]"
+style = "orange"
+
+[memory]
+# variables: {used} {free} {total} {percent}
+icon  = "[=]"
+style = "pink"
+
+[disk]
+# variables: {used} {free} {total} {percent} {mount}
+icon  = "[==]"
+style = "yellow"

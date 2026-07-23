@@ -1,0 +1,93 @@
+#:schema https://raw.githubusercontent.com/cozybadgerde/peep/trunk/schema/config.schema.json
+# peep - reference configuration.
+#
+# Copy to ./peep.toml or $XDG_CONFIG_HOME/peep/peep.toml and edit to taste.
+# Anything you omit falls back to the built-in default shown here.
+
+# String placed between fields.
+separator = " | "
+
+# Color palette - the named colors that styles reference. Built in:
+#   catppuccin-mocha, catppuccin-latte, catppuccin-frappe,
+#   catppuccin-macchiato, dracula, none
+# Color is suppressed entirely when the palette is "none", NO_COLOR is set,
+# --no-color is passed, or the terminal lacks color support.
+palette = "catppuccin-mocha"
+
+# To follow the terminal background, set palette = "adaptive" and name the two
+# palettes to switch between. Detection runs only in adaptive mode, only on a
+# color-capable terminal, and falls back to the dark palette when the terminal
+# does not report its background (e.g. tmux, macOS Terminal.app).
+#   palette       = "adaptive"
+#   palette_dark  = "catppuccin-mocha"
+#   palette_light = "catppuccin-latte"
+
+# Which fields render, and in what order. Drop a name to hide it; reorder to
+# reorder the line; use [] to render nothing. Available:
+#   os, host, uptime, load, memory, disk, ip, shell
+#   stage, owner, role, location, note  (static annotations - see below)
+fields = ["os", "host", "uptime", "load", "memory", "disk"]
+
+# Blank lines above and below the rendered line, for breathing room in a login
+# banner or MOTD. Both default to 0 (no padding); set them independently.
+margin_top    = 0
+margin_bottom = 0
+
+# Per-field appearance. Each [<name>] table is optional and overrides only the
+# keys you set; the rest keep their defaults. Keys:
+#   icon    free text inserted wherever {icon} appears in the format
+#   style   space-separated tokens - bold, italic, underline, dimmed,
+#           strikethrough, plus a color (palette name, ANSI name, #hex, or
+#           0-255). Prefix a color with bg: for a background.
+#   format  layout string; {icon} and the field's variables are substituted,
+#           then leading/trailing whitespace is trimmed (inner spacing is kept).
+#
+# This default sets styles but no icons, so it renders on any terminal and font.
+# Add a glyph per field (a Nerd Font icon or an emoji), or start from the `nerd`
+# preset for Nerd Font glyphs.
+
+[os]
+# variables: {name} {version}
+style  = "bold mauve"
+
+[host]
+# variables: {value}
+# form   how much of the hostname to show - "short" (default) trims at the
+#        first dot, "full" emits it verbatim.
+#   form = "short"
+style  = "blue"
+
+[uptime]
+# variables: {value}
+style  = "green"
+
+[load]
+# variables: {load1} {load5} {load15}
+style  = "peach"
+
+[memory]
+# variables: {used} {free} {total} {percent}
+style  = "pink"
+
+[disk]
+# variables: {used} {free} {total} {percent} {mount}
+mount  = "/"
+style  = "teal"
+
+# Not in the default fields line above - add "ip"/"shell" to fields to show them.
+
+[ip]
+# variables: {value}  - primary non-loopback IPv4 address
+style  = "sapphire"
+
+[shell]
+# variables: {value}  - basename of $SHELL
+style  = "yellow"
+
+# Static annotation fields - admin-set text rather than a system probe. Each
+# needs a "value" and must be added to the fields line above to render.
+#   stage, owner, role, location, note   - variables: {value}
+# Example:
+#   [stage]
+#   value  = "production"
+#   style  = "red"

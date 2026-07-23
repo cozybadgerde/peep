@@ -1,0 +1,36 @@
+#:schema https://raw.githubusercontent.com/cozybadgerde/peep/trunk/schema/config.schema.json
+# nerd - the full experience: Nerd Font glyphs and an adaptive
+# light/dark palette. Requires a patched Nerd Font
+# (https://www.nerdfonts.com); without one the glyphs render as boxes.
+
+separator = " | "
+
+palette       = "adaptive"
+palette_dark  = "catppuccin-mocha"
+palette_light = "catppuccin-latte"
+
+fields = ["os", "host", "uptime", "load", "memory", "disk"]
+
+[os]
+icon = ""
+style = "bold mauve"
+
+[host]
+icon = ""
+style = "blue"
+
+[uptime]
+icon = ""
+style = "green"
+
+[load]
+icon = ""
+style = "peach"
+
+[memory]
+icon = ""
+style = "pink"
+
+[disk]
+icon = ""
+style = "teal"

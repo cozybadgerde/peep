@@ -1,0 +1,7 @@
+# Build output
+/peep
+/build/
+/dist/
+
+# Local config / scratch
+*.local.toml
