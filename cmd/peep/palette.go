@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 	"github.com/muesli/termenv"
 	"github.com/urfave/cli/v3"
 
@@ -71,11 +71,10 @@ func runPaletteShow(_ context.Context, cmd *cli.Command) error {
 
 	width := longestName(pal.Order)
 	color := useColor(out, cmd.Bool("no-color"))
-	renderer := lipgloss.NewRenderer(out)
 	for _, c := range pal.Order {
 		hex := pal.Colors[c]
 		if color {
-			block := renderer.NewStyle().Foreground(lipgloss.Color(hex)).Render(swatch)
+			block := lipgloss.NewStyle().Foreground(lipgloss.Color(hex)).Render(swatch)
 			fprintf(out, "%s  %-*s  %s\n", block, width, c, hex)
 			continue
 		}
@@ -97,7 +96,7 @@ func completePaletteNames(_ context.Context, cmd *cli.Command) {
 // whether w is a terminal. This is the single color-capability check, reused by
 // any command that colors its own output.
 func useColor(w io.Writer, noColor bool) bool {
-	return !noColor && lipgloss.NewRenderer(w).ColorProfile() != termenv.Ascii
+	return !noColor && termenv.NewOutput(w).ColorProfile() != termenv.Ascii
 }
 
 // longestName returns the width of the longest name, for column alignment.

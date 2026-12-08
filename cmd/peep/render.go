@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
 	"github.com/urfave/cli/v3"
 
 	"github.com/cozybadgerde/peep/internal/config"
@@ -99,7 +99,7 @@ func resolvePalette(out io.Writer, cfg config.Config, noColor bool) string {
 		return cfg.Palette
 	}
 	name := cfg.PaletteDark
-	if useColor(out, noColor) && !lipgloss.NewRenderer(out).HasDarkBackground() {
+	if useColor(out, noColor) && !termenv.NewOutput(out).HasDarkBackground() {
 		name = cfg.PaletteLight
 	}
 	return name

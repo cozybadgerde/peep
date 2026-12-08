@@ -8,7 +8,7 @@ package style
 import (
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 
 	"github.com/cozybadgerde/peep/internal/palette"
 )

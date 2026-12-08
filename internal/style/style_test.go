@@ -3,7 +3,7 @@ package style_test
 import (
 	"testing"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 
 	"github.com/cozybadgerde/peep/internal/palette"
 	"github.com/cozybadgerde/peep/internal/style"
