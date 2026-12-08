@@ -1,7 +1,8 @@
-# CLAUDE.md (peep)
+# Working on peep
 
-Project-specific guidance. Extends the global defaults; where they conflict,
-this file wins for this repo.
+Project-specific guidance for AI-assisted work on peep. See the
+[developer guide](docs/DEVELOPER.md) for setup, testing, and the project
+workflow.
 
 ## Issue tracking
 
