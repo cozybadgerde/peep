@@ -26,12 +26,22 @@ func newApp() *cli.Command {
 	cli.VersionPrinter = func(cmd *cli.Command) { printVersion(cmd.Root().Writer) }
 
 	return &cli.Command{
-		Name:    "peep",
-		Usage:   "Minimalist system info for cozy shells.",
-		Version: version,
-		// Adds the hidden `completion` command (bash/zsh/fish scripts) and the
-		// callback flag those scripts use to ask a command for its candidates.
+		Name:                  "peep",
+		Usage:                 "Minimalist system info for cozy shells.",
+		Version:               version,
 		EnableShellCompletion: true,
+		ConfigureShellCompletionCommand: func(completion *cli.Command) {
+			completion.Hidden = false
+			action := completion.Action
+			completion.Action = func(ctx context.Context, cmd *cli.Command) error {
+				// The generated completion command bypasses normal flag parsing.
+				if arg := cmd.Args().First(); arg == "--help" || arg == "-h" {
+					return cli.ShowCommandHelp(ctx, cmd.Root(), cmd.Name)
+				}
+				cmd.Writer = cmd.Root().Writer
+				return action(ctx, cmd)
+			}
+		},
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:  "config",
