@@ -11,28 +11,25 @@ Before you start, please read our
 
 ## Prerequisites
 
-- [Go](https://go.dev) 1.26 or newer
-- [Task](https://taskfile.dev) for the build and check targets
-
-The remaining tools - golangci-lint, gosec, govulncheck, gomarklint, and
-shellcheck - are installed at pinned versions by `task tools`, the same set and
-versions CI uses (so local and CI agree). The versions live in the Taskfile
-`vars`. golangci-lint is installed via its official script rather than `go
-install`, which its maintainers warn produces broken builds.
-
-Go installs the binaries into `$(go env GOPATH)/bin`; make sure that directory
-is on your `PATH`.
-
-[GoReleaser](https://goreleaser.com) is optional, for local release snapshots
-(`task snapshot`).
+- [Git](https://git-scm.com/)
+- [mise](https://mise.jdx.dev/getting-started.html), which installs the pinned
+  Go version and development tools listed in `mise.toml`
 
 ## Getting the code
 
 ```bash
 git clone https://github.com/cozybadgerde/peep.git
 cd peep
-task setup   # configure the commit template and fetch dependencies
-task tools   # install the pinned dev tools (linters, scanners)
+mise install
+mise run check
+```
+
+If mise asks you to trust `mise.toml`, review it first. Installing tools requires
+network access. Go commands download module dependencies as needed.
+To use the repository's commit template, run:
+
+```bash
+git config commit.template .gitmessage
 ```
 
 ## Project layout
@@ -97,44 +94,30 @@ rendering.
 
 ## Useful commands
 
+The `mise.toml` file defines the tools and tasks used locally and in CI. Use
+`mise tasks ls` to list them. Checks do not edit files.
+
 ```bash
-task            # list available tasks
-task setup      # configure the commit template and fetch dependencies
-task tools      # install the pinned dev tools - matches CI
-task build      # build the peep binary -> build/peep
-task run        # build and run
-task fmt        # format Go source (writes)
-task lint       # run all linters: lint:go, lint:md, lint:sh
-task sec        # gosec security scan
-task vuln       # govulncheck (also runs weekly in CI)
-task test:cover # run unit tests with a coverage summary
-task check      # the full gate: fmt:check + vet + lint + sec + test + test:race
-task audit:complexity # report functions over the complexity budget (local)
-task audit:schema # validate the bundled configs against the JSON Schema (local)
-task snapshot   # local GoReleaser build (no publish)
+mise run check             # formatting, vet, lint, and tests
+mise run test:race         # tests under the race detector
+mise run build             # build the executable in bin/peep
+mise run check:goreleaser  # validate the release configuration
+mise run fmt               # format Go source
+mise run audit:schema      # validate bundled configs
+mise run vuln              # govulncheck, also run weekly in CI
+go run ./cmd/peep          # run peep from source
 ```
 
 Linters and their config: `.golangci.yml` (Go), `.gomarklint.json` (Markdown),
-and shellcheck (defaults) for `scripts/*.sh`. The full gate is single-sourced in
-the Taskfile as `task check`, which CI runs verbatim; `govulncheck` is excluded
-from it and runs weekly via `.github/workflows/security.yml` instead.
+and shellcheck (defaults) for `scripts/*.sh`. The Go linter includes gosec.
+CI also runs race tests, a build, and the GoReleaser configuration check.
+The Go test tasks disable cached results, shuffle test order, and set a
+120-second timeout per package. A failing shuffled run prints its seed.
 
-Complexity is a local audit, not a gate: `task audit:complexity` runs the
-standalone `gocyclo` and `gocognit` CLIs at `> 15`. gocognit (which penalizes
-nesting, not branch count) is the meaningful budget; gocyclo is run at the same
-lenient bound because it over-counts the flat `switch`/`if` dispatch this
-codebase favors. It is deliberately out of `task check` so day-to-day commits
-are not gated on it.
-
-Schema validation is the other local audit: `task audit:schema` runs `taplo`
-against the bundled configs to confirm `schema/config.schema.json` accepts what
-Peep ships and rejects typos. It complements the Go drift test - the test pins
-the schema's *enums and key set* to `field.Available()` / `palette.Available()`,
-while taplo checks the schema's *semantics* hold against real files (the test
-cannot, since it only reads the JSON, it does not evaluate it). Run it after
-touching the schema. Like complexity, it stays out of `task check` to avoid
-another curl-installed tool on the CI runner for a gap the drift test mostly
-covers; `task tools` installs `taplo` for local use.
+Run `mise run audit:schema` after changing the schema. It validates bundled
+configs against `schema/config.schema.json` and complements the Go drift test,
+which checks the schema's field and palette sets. The audit is a separate local
+check; `govulncheck` runs weekly via `.github/workflows/security.yml`.
 
 ## Compatibility and versioning
 
@@ -166,7 +149,7 @@ Releases are cut by GoReleaser on a version tag, via
 `.github/workflows/release.yml`. To publish `vX.Y.Z`:
 
 ```bash
-task snapshot              # optional: local dry-run, builds dist/ without publishing
+mise exec -- goreleaser release --snapshot --clean  # optional local dry-run
 git tag v1.0.0             # v-prefixed semver - required by the Go module system
 git push origin v1.0.0     # the tag push triggers the release workflow
 ```
