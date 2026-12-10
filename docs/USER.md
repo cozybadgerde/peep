@@ -1,7 +1,7 @@
 # User guide
 
-This guide covers configuring and using Peep. Peep prints minimalist system info
-for cozy shells, on a single, decorated line.
+This guide covers configuring and using Peep. Peep prints system information on
+one configurable line.
 
 ## Before you start
 
@@ -94,8 +94,7 @@ format = "{icon} {free} free"
 defaults.
 
 `margin_top` and `margin_bottom` add blank lines above and below the rendered
-line, for breathing room in a login banner or MOTD. Both default to 0 and are
-set independently, so "1 above, 3 below" is fine.
+line. Both default to 0 and are set independently.
 
 ### Style
 
@@ -106,9 +105,9 @@ literal `#hex` or `0-255`. Prefix a color with `bg:` for the background.
 
 Colors come from a named palette - all four
 [Catppuccin](https://catppuccin.com) flavors, or
-[Dracula](https://draculatheme.com) - and degrade gracefully on terminals
-without truecolor. For monochrome, set `palette = "none"` or pass `--no-color`
-(and `NO_COLOR` is honored).
+[Dracula](https://draculatheme.com). On terminals without truecolor, Peep
+matches palette colors to the nearest supported color. For monochrome, set
+`palette = "none"` or pass `--no-color` (`NO_COLOR` is also honored).
 
 To see which colors a palette offers, run `peep palette list` for the names and
 `peep palette show <name>` for each color's swatch and hex - the color names are
@@ -156,9 +155,9 @@ logo in the `[os]` table on each machine:
 icon = "🐧"        # an emoji, a Nerd Font OS logo, or any text
 ```
 
-For OS and distro logos in a Nerd Font, search the
+To find OS and distribution logos in a Nerd Font, search the
 [Nerd Fonts cheat sheet](https://www.nerdfonts.com/cheat-sheet) for "apple",
-"linux", "ubuntu", "arch", and so on, then paste the glyph as the icon.
+"linux", "ubuntu", "arch", and similar names, then paste the glyph as the icon.
 
 ### Fields
 
@@ -177,9 +176,9 @@ For OS and distro logos in a Nerd Font, search the
 
 ### Static fields
 
-Static fields carry a value you set, not one probed from the system - machine
-context that anyone logging in sees at a glance: owner, stage, location, and so
-on. List the name in `fields` and give it a `value`:
+Static fields carry values you set instead of values probed from the system.
+Use them for machine context such as owner, stage, and location. List the name
+in `fields` and give it a `value`:
 
 ```toml
 fields = ["os", "stage", "owner"]

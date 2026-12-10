@@ -5,7 +5,7 @@ Peep. For installing and using the binary, see the [user guide](./USER.md).
 
 ## Before you start
 
-Before you start, please read our
+Before you start, read the
 [contributing guidelines](../CONTRIBUTING.md) and our
 [code of conduct](../CODE_OF_CONDUCT.md).
 
@@ -62,7 +62,7 @@ smallest template to copy. Add the field name (and any new table key) to
 
 `static.go` is the exception to one-file-per-field: a single `staticField` type
 is registered under several names (the admin-set annotation fields), since they
-share one behaviour and differ only by the name the config refers to them by.
+share one behavior and differ only by the name the config refers to them by.
 
 ## Adding a palette
 

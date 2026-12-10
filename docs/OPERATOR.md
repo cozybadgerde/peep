@@ -1,15 +1,14 @@
 # Operator guide
 
-This guide covers installing Peep on a host, wiring it into the login flow, and
-maintaining it. Peep prints minimalist system info for cozy shells, on a single,
-decorated line, which suits a login banner or message of the day (MOTD).
+This guide covers installing Peep on a host, adding it to the login flow, and
+maintaining it. Peep prints system information on one line for a login banner or
+message of the day (MOTD).
 
 ## Before you start
 
-Peep is a single, self-contained binary with no runtime dependencies and no
-daemon. It runs once per invocation and exits. For the full configuration
-reference (fields, styles, palettes, and presets), see the [user
-guide](USER.md).
+Peep is a self-contained binary with no runtime dependencies or daemon. It runs
+once per invocation and exits. For the configuration reference, see the
+[user guide](USER.md).
 
 ## Prerequisites
 
@@ -26,16 +25,14 @@ Optional:
 
 ## Requirements
 
-Peep has no service requirements. It is a short-lived command, not a daemon, so
-it needs no open ports, no persistent process, and negligible CPU, memory, and
-disk. A probe runs only when Peep is invoked, such as on a login or a new shell.
+Peep has no service requirements. It needs no open ports or persistent process.
+Each probe runs only when Peep is invoked, such as on a login or in a new shell.
 
 ### Supported platforms
 
 Peep ships prebuilt binaries for Linux and macOS on `amd64` and `arm64`, the
-platforms it is tested on. Other Unix-likes (the BSDs) may build from source but
-are not tested or released; Windows is not supported. Support is demand-driven -
-if you need a platform Peep does not ship, open an issue and say so.
+platforms it is tested on. Other Unix-like systems may build from source but are
+not tested or released. Windows is not supported.
 
 ## Deployment
 
